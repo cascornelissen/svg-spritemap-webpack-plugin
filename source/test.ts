@@ -61,7 +61,7 @@ describe('Options', () => {
                 return;
             }
 
-            stats.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.outputOptions.path, 'spritemap.svg'), (error, data) => {
+            stats.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.options.output.path, 'spritemap.svg'), (error, data) => {
                 if (error) {
                     throw error;
                 }
@@ -95,7 +95,7 @@ describe('Options', () => {
             }, (errors, stats) => {
                 assert.strictEqual(errors, null);
 
-                stats?.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.outputOptions.path, filename), (error, data) => {
+                stats?.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.options.output.path, filename), (error, data) => {
                     assert.match(data?.toString() ?? '', expected);
                     done();
                 });
@@ -119,7 +119,7 @@ describe('Options', () => {
         }, (errors, stats) => {
             assert.strictEqual(errors, null);
 
-            stats?.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.outputOptions.path, 'sprite.css'), (error, data) => {
+            stats?.compilation.compiler.outputFileSystem?.readFile(path.join(stats.compilation.options.output.path, 'sprite.css'), (error, data) => {
                 const content = data?.toString() ?? '';
 
                 assert.match(content, /fill='red'/, 'original SVG attributes should be kept');
