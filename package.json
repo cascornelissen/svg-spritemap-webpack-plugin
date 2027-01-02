@@ -86,8 +86,8 @@
         "sass-loader": "^17.2.0",
         "tsx": "^4.23.18",
         "type-fest": "^5.10.0",
-        "webpack": "^5.114.2",
-        "webpack-cli": "^7.3.3"
+        "webpack": "^5.114.5",
+        "webpack-cli": "^7.3.4"
     },
     "peerDependencies": {
         "svg4everybody": "^2.1.9",
